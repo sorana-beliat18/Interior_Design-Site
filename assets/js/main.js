@@ -134,10 +134,43 @@ if (contactForm) {
             return;
         }
 
-        //All valid
-        formFeedback.textContent = "Thank you! Your message has been sent.";
-        formFeedback.style.color = "green";
-        contactForm.reset();
+       // 1. Show a loading message
+        formFeedback.textContent = "Sending message...";
+        formFeedback.style.color = "blue";
+
+        // 2. Create the JSON object matching your Java class
+        const formData = {
+            name: name,
+            email: email,
+            phone: phone,
+            message: message
+        };
+
+        // 3. Send the Fetch POST request
+        fetch('http://localhost:8080/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => {
+            if (response.ok) {
+                // Success!
+                formFeedback.textContent = "Thank you! Your message has been sent and saved.";
+                formFeedback.style.color = "green";
+                contactForm.reset();
+            } else {
+                // Server rejected the request
+                throw new Error('Server responded with an error');
+            }
+        })
+        .catch(error => {
+            // Network error or server is down
+            console.error('Error:', error);
+            formFeedback.textContent = "Sorry, the server is currently down. Please try again later.";
+            formFeedback.style.color = "red";
+        });
     });
 }
 
