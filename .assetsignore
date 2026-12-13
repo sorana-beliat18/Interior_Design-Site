@@ -1,0 +1,17 @@
+
+# Backend source code - never publish
+backend/
+
+# Git metadata and configuration
+.git/
+.gitignore
+.gitattributes
+
+# Cloudflare configuration
+wrangler.jsonc
+.assetsignore
+
+# Development files
+.vscode/
+.idea/
+node_modules/
