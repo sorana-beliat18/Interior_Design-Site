@@ -147,7 +147,7 @@ if (contactForm) {
         };
 
         // 3. Send the Fetch POST request
-        fetch('http://localhost:8080/api/contact', {
+        fetch('[http://localhost:8080/api/contact](http://localhost:8080/api/contact)', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

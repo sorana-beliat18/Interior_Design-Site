@@ -7,7 +7,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/contact")
 @CrossOrigin(origins = {
         "http://localhost:5500",
-        "http://127.0.0.1:5500"
+        "http://127.0.0.1:5500",
+        "https://interior-design-site.sorana-beliat8.workers.dev"
 })
 public class ContactMessageController {
 
